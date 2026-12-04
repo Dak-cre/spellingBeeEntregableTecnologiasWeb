@@ -1,0 +1,100 @@
+/* =====================================================================
+   VARIABLES DE DISEÑO · cambia aquí los colores y tipos de letra de
+   TODA la aplicación. Cada grupo indica dónde se usa.
+   ===================================================================== */
+:root {
+  /* ---------- 1. COLOR PRIMARIO (dorado de la abeja) ----------
+     Botones principales, palabra del turno, estrellas, enlaces y detalles */
+  --primario: #f6b221;
+  --primario-2: #ff9a1f;                       /* segundo tono para degradados */
+  --primario-claro: #ffe08a;
+  --primario-oscuro: #d68a00;
+  --primario-suave: rgba(246, 178, 33, 0.14);  /* fondos tenues */
+  --primario-borde: rgba(246, 178, 33, 0.35);
+  --texto-sobre-primario: #1d1300;             /* texto encima del dorado */
+
+  /* ---------- 2. COLOR SECUNDARIO (morado) ----------
+     Insignias de ronda, avatares, resplandor del fondo */
+  --secundario: #7c5cff;
+  --secundario-oscuro: #4c2fd0;
+  --secundario-claro: #c4b5fd;
+  --secundario-suave: rgba(124, 92, 255, 0.18);
+
+  /* ---------- 3. FONDOS Y SUPERFICIES ---------- */
+  --fondo: #0b0a1a;                            /* fondo de todas las páginas */
+  --fondo-brillo: rgba(108, 60, 220, 0.35);    /* resplandor morado de abajo */
+  --fondo-campo: #121029;                      /* cajas de texto */
+  --superficie: rgba(22, 20, 46, 0.88);        /* tarjetas */
+  --superficie-2: #1b1838;                     /* menús, encabezados de tabla, avisos */
+  --superficie-hover: rgba(255, 255, 255, 0.06);
+  --barra-fondo: rgba(11, 10, 26, 0.75);       /* barra de navegación */
+
+  /* ---------- 4. TEXTO ---------- */
+  --texto: #f3f1ff;
+  --texto-tenue: #9b96bd;                      /* subtítulos y ayudas */
+  --texto-apagado: #6d6890;                    /* placeholders, estrellas vacías */
+
+  /* ---------- 5. BORDES ---------- */
+  --borde: rgba(255, 255, 255, 0.08);
+  --borde-fuerte: rgba(255, 255, 255, 0.16);
+
+  /* ---------- 6. ESTADOS (éxito y error) ---------- */
+  --exito: #34d399;
+  --exito-suave: rgba(52, 211, 153, 0.14);
+  --exito-borde: rgba(52, 211, 153, 0.4);
+  --texto-sobre-exito: #04281b;
+  --error: #ff5d7a;
+  --error-suave: rgba(255, 93, 122, 0.14);
+  --error-borde: rgba(255, 93, 122, 0.45);
+  --error-claro: #ffb3c1;
+
+  /* ---------- 7. BOTONES ---------- */
+  --boton-primario-fondo: linear-gradient(180deg, var(--primario), var(--primario-2));
+  --boton-primario-texto: var(--texto-sobre-primario);
+  --boton-primario-sombra: 0 6px 20px rgba(246, 178, 33, 0.25);
+  --boton-contorno-borde: var(--borde-fuerte);
+  --boton-contorno-hover: var(--primario);
+  --boton-peligro-fondo: var(--error);
+  --boton-peligro-texto: #ffffff;
+  --boton-exito-fondo: var(--exito);
+  --boton-exito-texto: var(--texto-sobre-exito);
+  --boton-radio: 12px;
+
+  /* ---------- 8. DIÁLOGOS (cristal oscuro) ---------- */
+  --dialogo-velo: rgba(3, 3, 8, 0.74);         /* fondo negro detrás del diálogo */
+  --dialogo-fondo: linear-gradient(160deg, rgba(28, 26, 40, 0.82), rgba(12, 11, 20, 0.88));
+
+  /* ---------- 9. MUERTE SÚBITA (rojo de suspenso) ---------- */
+  --ms-rojo: #be123c;
+  --ms-rojo-claro: #ff6b81;
+  --ms-brillo: rgba(255, 60, 90, 0.6);
+  --ms-fondo: rgba(190, 18, 60, 0.35);
+
+  /* ---------- 10. ORO, PLATA Y BRONCE (medallas, sobres y podio) ---------- */
+  --medalla-oro: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 65%, #92400e);
+  --medalla-plata: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1 65%, #475569);
+  --medalla-bronce: radial-gradient(circle at 30% 30%, #fed7aa, #ea580c 65%, #7c2d12);
+  --oro-fondo: #451a03; --oro-bolsa-1: #b45309; --oro-bolsa-2: #92400e; --oro-bolsa-3: #d97706; --oro-solapa: #f59e0b;
+  --oro-claro: #facc15; --oro-papel-1: #fffbeb; --oro-papel-2: #fef3c7; --oro-brillo: rgba(245, 158, 11, 0.45);
+  --plata-fondo: #1e293b; --plata-bolsa-1: #475569; --plata-bolsa-2: #334155; --plata-bolsa-3: #64748b; --plata-solapa: #94a3b8;
+  --plata-claro: #e9edf5; --plata-oscuro: #8a94a8; --plata-papel-1: #f8fafc; --plata-papel-2: #e2e8f0; --plata-brillo: rgba(148, 163, 184, 0.35);
+  --bronce-fondo: #27130a; --bronce-bolsa-1: #7c2d12; --bronce-bolsa-2: #65230c; --bronce-bolsa-3: #9a3412; --bronce-solapa: #c2410c;
+  --bronce-claro: #f2b17a; --bronce-oscuro: #9c4f1f; --bronce-papel-1: #fff7ed; --bronce-papel-2: #ffedd5; --bronce-brillo: rgba(234, 88, 12, 0.35);
+
+  /* ---------- 11. LLUVIA DE NOMBRES (al revelar los 3 lugares) ---------- */
+  --lluvia-color: #ffffff;
+  --lluvia-opacidad: 0.16;                     /* 0 = invisible, 1 = sólido */
+
+  /* ---------- 12. TIPOGRAFÍA (una sola familia en toda la app) ---------- */
+  --fuente: 'Poppins', system-ui, sans-serif;           /* textos */
+  --fuente-titulos: 'Poppins', system-ui, sans-serif;   /* títulos grandes */
+  --fuente-codigo: ui-monospace, Menlo, Consolas, monospace; /* códigos de jueces */
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-fuerte: 800;
+
+  /* ---------- 13. FORMAS ---------- */
+  --radio: 16px;                               /* esquinas de tarjetas */
+  --radio-chico: 10px;
+  --sombra: 0 10px 40px rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,21 @@
+/* =====================================================================
+   ESTILOS · orden de carga
+     variables.css   → colores, tipos de letra y formas (EMPIEZA AQUÍ)
+     base.css        → tipografía, utilidades y animaciones
+     componentes.css → botones, formularios, tarjetas, tablas, diálogos
+     layout.css      → barra de navegación, menús, pie y rejillas
+     publico.css     → inicio, concursos, registro, inicio de sesión
+     admin.css       → panel del administrador y control en vivo
+     juez.css        → pantalla del juez
+     proyeccion.css  → pantalla para el público
+     sobres.css      → sobres de ganadores, podio y lluvia de nombres
+   ===================================================================== */
+@import './variables.css';
+@import './base.css';
+@import './componentes.css';
+@import './layout.css';
+@import './publico.css';
+@import './admin.css';
+@import './juez.css';
+@import './proyeccion.css';
+@import './sobres.css';

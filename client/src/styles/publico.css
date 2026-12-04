@@ -1,0 +1,67 @@
+
+/* =====================================================================
+   PANTALLAS PÚBLICAS: inicio, concursos, registro e inicio de sesión
+   ===================================================================== */
+/* ---------- principal ---------- */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 30px; padding: 30px 0; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -.02em; }
+.hero h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 18px; }
+.hero p { max-width: 520px; font-size: 1.05rem; margin-bottom: 26px; }
+.hero-abeja { justify-self: center; }
+.meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0 0; }
+.tarjeta-concurso { display: flex; flex-direction: column; gap: 8px; }
+.tarjeta-concurso h4 { margin: 0; }
+.tarjeta-concurso .btn { margin-top: 8px; }
+.podio-pasado { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.lugar-pasado { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--borde); }
+.lugar-pasado > div { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.lugar-pasado-etiqueta { font-size: .7rem; font-weight: var(--peso-fuerte); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-tenue); }
+.medalla { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: var(--peso-fuerte); color: rgba(0,0,0,.65); box-shadow: inset 0 2px 3px rgba(255,255,255,.5), 0 4px 10px rgba(0,0,0,.35); }
+.medalla-oro { background: var(--primario-suave); border-color: var(--primario-borde); }
+.medalla-oro .medalla { background: var(--medalla-oro); }
+.medalla-plata .medalla { background: var(--medalla-plata); }
+.medalla-bronce .medalla { background: var(--medalla-bronce); color: #fff7ed; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero p { margin-inline: auto; } .hero .fila { justify-content: center; } }
+
+/* ---------- login ---------- */
+.auth { display: grid; place-items: center; min-height: 70vh; padding: 110px 16px 40px; }
+.auth-tarjeta { width: 100%; max-width: 420px; text-align: center; padding: 34px; display: flex; flex-direction: column; gap: 14px; }
+.auth-tarjeta h2 { margin: 0; font-size: 1.5rem; }
+.auth-abeja { margin: -120px auto -6px; }
+.auth-tarjeta .campo-etiqueta::after { content: ''; }
+.ojo { background: none; border: 0; color: var(--texto-tenue); cursor: pointer; display: flex; padding: 0; }
+.ojo:hover { color: var(--primario); }
+.boton-inicio { position: fixed; top: 18px; left: 18px; width: 52px; height: 58px; display: grid; place-items: center; color: var(--texto-sobre-primario); z-index: 30;
+  background: linear-gradient(160deg, var(--primario-claro), var(--primario-oscuro)); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.codigo { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.codigo-casillas { display: flex; gap: 6px; }
+.codigo-casillas input { width: 38px; height: 50px; text-align: center; font-size: 1.3rem; font-weight: var(--peso-fuerte); border-radius: 10px; border: 1.5px solid var(--borde-fuerte); background: var(--fondo-campo); color: var(--primario); font-family: var(--fuente-codigo); outline: 0; }
+.codigo-casillas input:focus { border-color: var(--primario); box-shadow: 0 0 0 3px var(--primario-suave); }
+.codigo-casillas input::placeholder { color: var(--texto-apagado); }
+.codigo-guion { align-self: center; color: var(--texto-tenue); font-weight: var(--peso-fuerte); padding: 0 4px; }
+.registro-exito { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; }
+.registro-exito svg { color: var(--exito); }
+.codigo-casillas.con-error input { border-color: var(--error); }
+.codigo .campo-mensaje { color: var(--error); font-size: .82rem; }
+
+/* ---------- jurado en la página principal ---------- */
+.tarjeta-jurado { display: flex; gap: 16px; align-items: flex-start; }
+.tarjeta-jurado h4 { margin: 0 0 6px; }
+.tarjeta-jurado p { margin: 10px 0 0; font-size: .92rem; }
+.avatar.grande { width: 64px; height: 64px; font-size: 1.2rem; }
+
+/* ---------- tarjeta de concurso anterior ---------- */
+.tarjeta-pasado { display: flex; flex-direction: column; gap: 10px; }
+.tarjeta-pasado h4 { margin: 0; font-size: 1.05rem; }
+.tarjeta-pasado > p { margin: 0; }
+.pastilla { padding: 4px 12px; border-radius: 99px; font-size: .78rem; font-weight: var(--peso-medio); color: var(--texto-tenue); background: var(--superficie-hover); border: 1px solid var(--borde); }
+.ganador-principal { display: flex; align-items: center; gap: 16px; padding: 6px 0 4px; }
+.ganador-principal > div { display: flex; flex-direction: column; min-width: 0; }
+.ganador-principal strong { font-size: 1.35rem; line-height: 1.2; }
+.ganador-principal small { color: var(--texto-tenue); }
+.medalla-grande { width: 58px; height: 58px; flex: none; display: grid; place-items: center; border-radius: 50%; font-weight: var(--peso-fuerte); font-size: 1.05rem;
+  color: var(--primario); background: var(--primario-suave); border: 1px solid var(--primario-borde); }
+.etiqueta-ganador { font-size: .7rem; font-weight: var(--peso-fuerte); letter-spacing: .12em; text-transform: uppercase; color: var(--primario); }
+.otros-lugares { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-top: 12px; border-top: 1px solid var(--borde); font-size: .9rem; color: var(--texto-tenue); }
+.otro-lugar b { color: var(--texto); margin-right: 4px; }
+.otro-lugar small { display: block; font-size: .75rem; color: var(--texto-apagado); }

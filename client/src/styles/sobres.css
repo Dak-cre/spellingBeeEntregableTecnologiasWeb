@@ -1,0 +1,103 @@
+
+/* =====================================================================
+   SOBRES 3D, PODIO Y LLUVIA DE NOMBRES (pantalla Revelar ganadores)
+   ===================================================================== */
+/* Sobres 3D (basados en el diseño de referencia): sin brinco al pasar el mouse,
+   sacudida de suspenso, solapa que gira, tarjeta que sube y sello de cera */
+.fila-sobres { display: grid; grid-template-columns: repeat(3, 320px); gap: 28px; align-items: end; justify-content: center; margin-top: 10px; }
+.sobre-escenario { perspective: 1200px; }
+.orden-2 { order: 1; } .orden-1 { order: 2; transform: translateY(-24px); } .orden-3 { order: 3; }
+.sobre { position: relative; width: 320px; height: 215px; margin: 130px auto 12px; user-select: none; }
+.sobre.clicable { cursor: pointer; }
+.sobre.agitando { animation: sacudida .62s ease-in-out; }
+@keyframes sacudida { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-2.8deg); } 40% { transform: rotate(2.8deg); } 60% { transform: rotate(-2deg); } 80% { transform: rotate(2deg); } }
+.sobre-cuerpo { position: relative; width: 100%; height: 100%; border-radius: 14px; transform-style: preserve-3d; transition: box-shadow .4s;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,.85), 0 0 25px rgba(255,255,255,.05); }
+.sobre.clicable:hover:not(.abierto) .sobre-cuerpo { box-shadow: 0 25px 50px -12px rgba(0,0,0,.9), 0 0 32px rgba(245,158,11,.25); }
+.sobre-fondo { position: absolute; inset: 0; border-radius: 14px; z-index: 1; }
+.sobre-tarjeta { position: absolute; left: 6%; width: 88%; height: 82%; bottom: 10px; z-index: 2; border-radius: 10px; border: 2px solid transparent;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 14px; text-align: center; color: #0f172a;
+  box-shadow: 0 10px 25px rgba(0,0,0,.35); transition: transform .85s cubic-bezier(.22,1,.36,1) .35s, box-shadow .85s ease .35s; }
+.sobre-tarjeta h3 { font-family: var(--fuente-titulos); font-size: 1.45rem; line-height: 1.1; margin: 4px 0 0; word-break: break-word; }
+.sobre-tarjeta small { font-size: .82rem; color: #475569; }
+.sobre-tarjeta-lugar { font-size: .68rem; font-weight: var(--peso-fuerte); letter-spacing: .14em; text-transform: uppercase; color: #64748b; }
+.sobre-barra { width: 56px; height: 4px; border-radius: 99px; margin-top: 8px; }
+.sobre.abierto .sobre-tarjeta { transform: translateY(-128px) scale(1.04); box-shadow: 0 20px 40px rgba(0,0,0,.65); }
+.sobre-frente { position: absolute; inset: 0; z-index: 3; border-radius: 14px; overflow: hidden; pointer-events: none; }
+.bolsa-izq, .bolsa-der, .bolsa-abajo { position: absolute; width: 0; height: 0; }
+.bolsa-izq { top: 0; left: 0; border-top: 108px solid transparent; border-bottom: 108px solid transparent; border-left: 165px solid; }
+.bolsa-der { top: 0; right: 0; border-top: 108px solid transparent; border-bottom: 108px solid transparent; border-right: 165px solid; }
+.bolsa-abajo { bottom: 0; left: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-bottom: 122px solid; filter: drop-shadow(0 -4px 6px rgba(0,0,0,.28)); }
+.sobre-solapa { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 4; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 122px solid;
+  transform-origin: top center; transition: transform .6s cubic-bezier(.4,0,.2,1), z-index 0s linear .3s; filter: drop-shadow(0 6px 10px rgba(0,0,0,.38)); }
+.sobre.abierto .sobre-solapa { transform: rotateX(180deg); z-index: 1; }
+.sobre-sello { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); width: 68px; height: 68px; border-radius: 50%; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+  box-shadow: 0 6px 15px rgba(0,0,0,.55), inset 0 2px 4px rgba(255,255,255,.55); transition: opacity .3s, transform .4s; }
+.sobre-sello strong { font-size: 1.15rem; }
+.sobre-sello small { font-size: .55rem; font-weight: var(--peso-fuerte); letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
+.sobre.abierto .sobre-sello { opacity: 0; transform: translateX(-50%) scale(.5); }
+.sobre-brillo { position: absolute; inset: 0; border-radius: 14px; z-index: 4; pointer-events: none; background-size: 200% 100%; animation: brillo 4s infinite linear;
+  background-image: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.14) 45%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.14) 55%, transparent 70%); }
+@keyframes brillo { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Cada sobre toma sus colores de las variables de su lugar (definidas en variables.css) */
+.sobre-fondo { background: var(--sobre-fondo); }
+.bolsa-izq { border-left-color: var(--sobre-bolsa-1); } .bolsa-der { border-right-color: var(--sobre-bolsa-2); }
+.bolsa-abajo { border-bottom-color: var(--sobre-bolsa-3); } .sobre-solapa { border-top-color: var(--sobre-solapa); }
+.sobre-sello { background: var(--sobre-sello); color: var(--sobre-sello-texto); border: 2px solid var(--sobre-sello-borde); }
+.sobre-tarjeta { border-color: var(--sobre-solapa); background: var(--sobre-tarjeta); }
+.sobre-barra { background: var(--sobre-barra); }
+.sobre.abierto .sobre-cuerpo { box-shadow: 0 0 45px var(--sobre-brillo); }
+.pos-1 { --sobre-fondo: var(--oro-fondo); --sobre-bolsa-1: var(--oro-bolsa-1); --sobre-bolsa-2: var(--oro-bolsa-2); --sobre-bolsa-3: var(--oro-bolsa-3); --sobre-solapa: var(--oro-solapa);
+  --sobre-sello: var(--medalla-oro); --sobre-sello-texto: var(--oro-fondo); --sobre-sello-borde: var(--oro-papel-2); --sobre-tarjeta: linear-gradient(160deg, var(--oro-papel-1), #fff 50%, var(--oro-papel-2));
+  --sobre-barra: linear-gradient(90deg, var(--oro-claro), var(--oro-solapa), var(--oro-bolsa-1)); --sobre-brillo: var(--oro-brillo); }
+.pos-2 { --sobre-fondo: var(--plata-fondo); --sobre-bolsa-1: var(--plata-bolsa-1); --sobre-bolsa-2: var(--plata-bolsa-2); --sobre-bolsa-3: var(--plata-bolsa-3); --sobre-solapa: var(--plata-solapa);
+  --sobre-sello: var(--medalla-plata); --sobre-sello-texto: #0f172a; --sobre-sello-borde: var(--plata-papel-1); --sobre-tarjeta: linear-gradient(160deg, var(--plata-papel-1), #fff 55%, var(--plata-papel-2));
+  --sobre-barra: linear-gradient(90deg, var(--plata-claro), var(--plata-bolsa-1)); --sobre-brillo: var(--plata-brillo); }
+.pos-3 { --sobre-fondo: var(--bronce-fondo); --sobre-bolsa-1: var(--bronce-bolsa-1); --sobre-bolsa-2: var(--bronce-bolsa-2); --sobre-bolsa-3: var(--bronce-bolsa-3); --sobre-solapa: var(--bronce-solapa);
+  --sobre-sello: var(--medalla-bronce); --sobre-sello-texto: var(--bronce-papel-1); --sobre-sello-borde: var(--bronce-papel-2); --sobre-tarjeta: linear-gradient(160deg, var(--bronce-papel-1), #fff 55%, var(--bronce-papel-2));
+  --sobre-barra: linear-gradient(90deg, var(--bronce-claro), var(--oro-bolsa-1)); --sobre-brillo: var(--bronce-brillo); }
+
+@media (max-width: 1100px) {
+  .fila-sobres { grid-template-columns: 320px; gap: 0; }
+  .orden-3 { order: 1; } .orden-2 { order: 2; } .orden-1 { order: 3; transform: none; }
+}
+.acciones-revelado { justify-content: center; margin-top: 10px; }
+
+/* Podio final (RF-16) */
+.podio { display: flex; justify-content: center; align-items: flex-end; gap: 2vw; margin-top: 4vh; min-height: 60vh; }
+.podio-col { width: min(26vw, 300px); display: flex; flex-direction: column; align-items: center; animation: subir .9s cubic-bezier(.3, 1.3, .5, 1) both; }
+.podio-oro { animation-delay: .5s; }
+.podio-plata { animation-delay: .25s; }
+.podio-nombre { font-family: var(--fuente-titulos); font-size: clamp(1.3rem, 2.4vw, 2.4rem); line-height: 1.1; }
+.podio-escuela { color: var(--texto-tenue); margin-bottom: 14px; }
+.podio-bloque { width: 100%; border-radius: 16px 16px 0 0; display: grid; place-items: center; font-size: clamp(3rem, 7vw, 6rem); font-weight: var(--peso-fuerte); color: rgba(0,0,0,.55); }
+.podio-oro .podio-bloque { height: 36vh; background: linear-gradient(var(--primario-claro), var(--primario-oscuro)); }
+.podio-plata .podio-bloque { height: 26vh; background: linear-gradient(var(--plata-claro), var(--plata-oscuro)); }
+.podio-bronce .podio-bloque { height: 18vh; background: linear-gradient(var(--bronce-claro), var(--bronce-oscuro)); }
+@keyframes subir { from { opacity: 0; transform: translateY(60px); } }
+.sobre:not(.abierto) .sobre-carta { opacity: 0; }
+
+/* ---------- Lluvia de nombres alrededor de los sobres (al revelar los 3 lugares) ---------- */
+.escenario-sobres { position: relative; width: 100%; padding-block: 24px; /* en el panel, la cascada se queda en la zona de los sobres */ display: flex; flex-direction: column; align-items: center; }
+.escenario-sobres.completo .fila-sobres { zoom: .72; }
+.gracias-final { margin: 6px 0 0; font-family: var(--fuente-titulos); font-weight: var(--peso-fuerte); font-size: clamp(1.4rem, 2.6vw, 2.2rem); color: var(--primario-claro); animation: entrar .6s 1s both; }
+.lluvia { position: absolute; z-index: 0; top: 0; bottom: 0; width: 22%; overflow: hidden; pointer-events: none; animation: aparecer 1.2s 1s both;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 85%, transparent); }
+.lluvia.izquierda { left: 1%; } .lluvia.derecha { right: 1%; }
+.proy-contenido { position: relative; }
+.proy-contenido .escenario-sobres { position: static; } /* en la proyección (y juez) la cascada cae por toda la pantalla */
+.gota-nombre { position: absolute; top: -8%; max-width: 64%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--peso-medio); color: var(--lluvia-color); opacity: var(--lluvia-opacidad); animation: lluvia linear infinite; }
+@keyframes lluvia { from { top: -8%; } to { top: 105%; } }
+@keyframes aparecer { from { opacity: 0; } }
+@media (max-width: 1100px) { .escenario-sobres.completo .fila-sobres { zoom: 1; } .lluvia { width: 30%; } }
+.vista-juez .escenario-sobres .fila-sobres { zoom: .72; }
+@media (max-width: 1040px) { .vista-juez .escenario-sobres .fila-sobres { zoom: 1; } }
+.escenario-sobres .fila-sobres { position: relative; z-index: 1; }
+
+/* ---------- despedida: cascada en toda la pantalla ---------- */
+.proy-despedida { position: relative; flex: 1; width: 100%; min-height: 70vh; display: grid; place-items: center; }
+.lluvia.completa { left: 0; right: 0; width: 100%; top: 0; bottom: 0; animation: none; }
+.lluvia.completa .gota-nombre { max-width: 20%; }
+.despedida-centro { position: relative; z-index: 1; text-align: center; padding: 24px 40px; }

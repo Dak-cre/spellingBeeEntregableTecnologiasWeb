@@ -1,0 +1,74 @@
+
+/* =====================================================================
+   PROYECCIÓN: turno, muerte súbita, resultados, despedida y orden de pase
+   ===================================================================== */
+/* Pantalla de proyección: texto enorme, alto contraste */
+.proyeccion { min-height: 100vh; display: flex; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 120%, var(--fondo-brillo), transparent 60%), var(--fondo); }
+.proy-centro, .proy-contenido { margin: auto; width: 100%; text-align: center; padding: 6vh 5vw; display: flex; flex-direction: column; align-items: center; }
+.proy-titulo { font-size: clamp(2.5rem, 6vw, 5.5rem); color: var(--primario); margin-top: 20px; }
+.proy-sub { font-size: clamp(1.1rem, 2.2vw, 2rem); color: var(--texto-tenue); }
+.proy-nombre { font-size: clamp(2.5rem, 6.5vw, 6.5rem); margin: 3vh 0 0; }
+.proy-palabra { font-size: clamp(3.5rem, 11vw, 11rem); font-weight: var(--peso-fuerte); color: var(--primario); line-height: 1; margin-top: 4vh; text-shadow: 0 0 60px var(--primario-borde); word-break: break-word; }
+.proy-encabezado { font-family: var(--fuente-titulos); font-size: clamp(2.2rem, 5vw, 4.5rem); color: var(--primario); }
+.proyeccion .insignia { font-size: 1rem; padding: 6px 18px; }
+.confeti { position: absolute; inset: 0; pointer-events: none; }
+.confeti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: caer 4.5s linear infinite; }
+@keyframes caer { to { transform: translateY(110vh) rotate(720deg); } }
+.proy-audio { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); z-index: 5; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 99px; border: 1px solid rgba(255,255,255,.25); cursor: pointer; font: inherit; font-weight: var(--peso-medio); color: var(--texto-sobre-primario);
+  background: var(--boton-primario-fondo); box-shadow: 0 10px 30px var(--primario-borde); }
+.proy-jueces { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3vw; margin-top: 5vh; text-align: left; width: 100%; }
+.proy-juez { background: var(--superficie-hover); border: 1px solid rgba(245,183,0,.3); border-radius: 20px; padding: 3vh 2vw; }
+.proy-juez-nombre { font-size: clamp(1.4rem, 2.4vw, 2.3rem); font-weight: var(--peso-fuerte); color: var(--primario); margin-bottom: 1vh; }
+.proy-juez p { font-size: clamp(1rem, 1.5vw, 1.4rem); color: var(--texto); }
+
+/* ---------- muerte súbita: rojo y suspenso ---------- */
+.muerte-subita { position: relative; }
+.proyeccion:has(.muerte-subita), .vista-juez:has(.muerte-subita) { background: radial-gradient(ellipse at center, var(--ms-fondo), rgba(11,10,26,1) 70%); animation: latidoFondo 1.6s ease-in-out infinite; }
+.ms-icono { width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; color: #fff; margin-bottom: 18px;
+  background: radial-gradient(circle at 35% 30%, var(--ms-rojo-claro), var(--ms-rojo) 70%); box-shadow: 0 0 60px var(--ms-brillo); animation: latido 1.2s ease-in-out infinite; }
+.ms-etiqueta { display: inline-block; padding: 6px 16px; border-radius: 99px; font-weight: var(--peso-fuerte); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--error-claro); background: var(--error-suave); border: 1px solid var(--error-borde); margin-bottom: 12px; }
+.ms-titulo { font-family: var(--fuente-titulos); font-size: clamp(2.6rem, 7vw, 6rem); margin: 0; color: #fff; text-shadow: 0 0 40px var(--ms-brillo); animation: parpadeo 2.4s ease-in-out infinite; }
+.ms-candidatos { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 4vh; }
+.ms-candidato { display: flex; flex-direction: column; padding: 14px 24px; border-radius: 16px; background: var(--error-suave); border: 1px solid var(--error-borde);
+  box-shadow: 0 0 30px rgba(255, 60, 90, .2); animation: entrar .5s both; }
+.ms-candidato strong { font-size: clamp(1.2rem, 2.2vw, 2rem); }
+.ms-candidato span { color: var(--error-claro); font-size: .9rem; }
+.resultados-ms .proy-encabezado { color: var(--error-claro); }
+@keyframes latido { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+@keyframes latidoFondo { 50% { box-shadow: inset 0 0 160px var(--ms-fondo); } }
+@keyframes parpadeo { 50% { opacity: .8; } }
+
+/* ---------- resultados y despedida (tipo "gracias por jugar") ---------- */
+.rejilla-nombres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; width: 100%; margin: 2vh 0 4vh; }
+.tarjeta-nombre { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 16px; text-align: left; background: var(--superficie); border: 1px solid var(--borde); animation: entrar .5s both; }
+.tarjeta-nombre strong { font-size: clamp(1.05rem, 1.6vw, 1.5rem); }
+.tarjeta-nombre span { color: var(--texto-tenue); font-size: .9rem; }
+.tarjeta-nombre.avanza { border-color: var(--exito-borde); background: var(--exito-suave); }
+.kahoot { border: 0; box-shadow: 0 8px 0 rgba(0,0,0,.35); }
+.kahoot span { color: rgba(255,255,255,.85); }
+.k-oro { background: linear-gradient(160deg, var(--primario), var(--primario-oscuro)); color: var(--texto-sobre-primario); } .k-oro span { color: var(--texto-sobre-primario); opacity: .8; }
+.k-morado { background: linear-gradient(160deg, var(--secundario), var(--secundario-oscuro)); }
+.k-plata { background: linear-gradient(160deg, var(--plata-oscuro), var(--plata-bolsa-1)); }
+.k-bronce { background: linear-gradient(160deg, var(--bronce-solapa), var(--bronce-bolsa-1)); }
+.despedida { margin-top: 4vh; }
+
+/* Orden de pase público (sin puntuación) */
+.orden-pase { width: 100%; max-width: 1100px; margin: 3vh auto 0; text-align: left; }
+.orden-pase ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.orden-pase li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--borde); }
+.orden-pase li div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.orden-pase li strong { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.orden-pase li small { color: var(--texto-tenue); font-size: .78rem; }
+.orden-pase li em { font-style: normal; font-size: .72rem; color: var(--texto-tenue); white-space: nowrap; }
+.orden-num { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--superficie-hover); font-weight: var(--peso-fuerte); font-size: .85rem; }
+.orden-turno { border-color: var(--primario) !important; box-shadow: 0 0 0 1px var(--primario-borde); }
+.orden-turno .orden-num { background: var(--primario); color: var(--texto-sobre-primario); }
+.orden-listo { opacity: .55; }
+
+/* ---------- nombre y palabra en bloques separados ---------- */
+.proy-bloque { display: flex; flex-direction: column; align-items: center; }
+.proy-voz { margin-top: 2vh; opacity: .65; }
+.proy-voz:hover { opacity: 1; }
+.tarjeta .orden-pase { margin-top: 0; }

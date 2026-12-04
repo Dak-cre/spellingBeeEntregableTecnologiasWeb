@@ -1,0 +1,19 @@
+{
+  "name": "spelling-bee",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Concurso Spelling Bee: React + TypeScript + Node (Express) + PostgreSQL",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "db:init": "npm run db:init -w server",
+    "servidor": "npm run dev -w server",
+    "cliente": "npm run dev -w client",
+    "dev": "concurrently -n servidor,cliente -c yellow,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "revisar": "npm run typecheck -w server && npm run build -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
